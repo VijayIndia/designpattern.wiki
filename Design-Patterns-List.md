@@ -12,5 +12,12 @@
 |Factory Pattern|For multiple class of same type(ex: Same parent class or Same interface), if an object needed to be created||
 |Abstract Factory Pattern|For multiple factories of same type(ex: Same parent class or Same interface), if an object needed to be created||
 |Builder Pattern|If an Complex object needed to be created(i.e different datatypes, optional fields) and it should be abstracted to the outside layer||
-|Prototype Pattern|||
+|Prototype Pattern|It copies the object(using clone) and provides a copy||
+
+**Behavioral Pattern:**<br>
+
+|Design Pattern|Usage||
+|--------------|-----|--|
+|Chain of Responsibility Pattern| Multiple operations are ordered one after the other|It links one object over the other, Ex it uses the same logic as LinkedList|
+||||
 
