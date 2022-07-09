@@ -21,3 +21,14 @@
 |Chain of Responsibility Pattern| Multiple operations are ordered one after the other|It links one object over the other, Ex it uses the same logic as LinkedList|
 ||||
 
+** Applications of Design Pattern **<br>
+Builder ( While Writing Unit Tests )<br>
+Prototype ( Cloning )<br>
+Adapter ( asList , toString )<br>
+Chain Of Responsibility ( Logging )<br>
+Singleton<br>
+Factory ( Action Mapping )<br>
+Proxy<br>
+Observer ( Event Listener )<br>
+MVC ( Web frameworks )<br>
+Filter ( Criteria )<br>
