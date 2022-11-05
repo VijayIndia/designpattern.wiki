@@ -10,3 +10,13 @@
 |Scalability|Reliability|Availability|
 |-----------|-----------|------------|
 ||||
+
+
+**System Design Interview Tips:**<br>
+1)Interview Duration 35-40 mins <br>
+2)Communication with interviewer is critical instead application should ask the right questions to interviewer<br>
+3)Designing the core functionalities of the system should be suffice instead of designing the entire application<br>
+4)Presenting the initial design as rectangular boxes<br>
+![HLD](https://user-images.githubusercontent.com/15185122/200143752-66065f01-ccca-4f49-be02-66a2fc0a8e7b.png)<br>
+5)Questions to ask include - Number of Users , Number of Queries per second , How frequently the magnitude of the application is going to increase?<br>
+6)Design might change frequently as it should be adaptable to trial and error approach.
