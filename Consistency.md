@@ -9,8 +9,8 @@ Consistency -<br>
 |---|---------------------|------------------|----------|--------------------|
 |Functionality|All replicas will return the same value (but not the latest value)<br> The latest value will be updated pretty soon |i)Operations are divided into **Dependent & Independent** Operations<br>ii)Dependent Operations(Casually related operations) where 1 operation is dependent on other operation the order of execution is preserved <br>Ex: b=x+5 ,so Write(x),then read(x),then add(5),then write(b) in this way order of execution is preserved <br>iii)For Independent Operations where no relation between operations the order of execution is not preserved<br> |Updated in the advantages & disadvantages section|
 |Applicable to|i)Doesn't have Strict Ordering requirements<br>ii)Doesn't require to return Latest write|i)When dependent operations need to maintain order but not for Unrelated operations|Preseving the order specified by client program||
-|Advantages|High availability|Maintains order for dependent operations|Maintains order of all kind of operations|Read operations always contains latest value|
-|Disadvantages|||i)Writes won't be able to read instantaneously<br>ii)Also order of writes won't be ensured|i)Acknowledgement of writes is not sent until all replicas are updated<br>ii) Its highly Unavailable but Quorum based replication**** helps to increase availability |
+|Advantages|High availability|Maintains order for dependent operations|Maintains order of all kind of operations|i)Read operations always contains latest value<br>ii)They provide Stronger assurance|
+|Disadvantages|||i)Writes won't be able to read instantaneously<br>ii)Also order of writes won't be ensured|i)Acknowledgement of writes is not sent until all replicas are updated<br>ii) Its highly Unavailable but Quorum based replication**** helps to increase availability<br>iii)They have worst performance |
 |Example|Ex: Cassandra DB|Ex: In Commenting System - Facebook comments, It replies to comment  |Ex: Order of Facebook Posts which can be in any order , but a single persons post should appear in the order created|Ex: Changing Password|
 
    
