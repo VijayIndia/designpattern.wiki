@@ -26,12 +26,5 @@
 **Things to Know:**<br>
 1)RPC is used for communication between distributed System<br>
 ![RPC_Workflow](https://user-images.githubusercontent.com/15185122/200184485-e47c5323-4f39-46af-8813-68cbe368238f.png)<br>
-2)Consistency -<br> 
-              **Consistency Model 1:** Each replica has same view of data at a given point in time.<br>
-              **Consistency Model 2:** Each read request gets the value of recent write<br> 
-  **Different types of Consistency:**<br>
-![Consistency](https://user-images.githubusercontent.com/15185122/200185135-e764e859-250b-48d3-a74e-5f1206e64cab.png)<br>
-  i)Consistency specified in ACID properties is different from Consistency specified in CAP theorem,<br>&nbsp;&nbsp;&nbsp;a) According to ACID properties if a row is deleted then foreign key related rows should also be deleted .Its a physical gurantee<br>&nbsp;&nbsp;&nbsp;b) Whereas in CAP theorem, if a row is added , replicas should also have the rows added.Its only a logical gurantee<br>
-  
-   
+
 
