@@ -13,4 +13,4 @@ Consistency -<br>
 |Disadvantages|||i)Writes won't be able to read instantaneously<br>ii)Also order of writes won't be ensured|i)Acknowledgement of writes is not sent until all replicas are updated<br>ii) Its highly Unavailable but Quorum based replication**** helps to increase availability<br>iii)They have worst performance |
 |Example|Ex: Cassandra DB|Ex: In Commenting System - Facebook comments, It replies to comment  |Ex: Order of Facebook Posts which can be in any order , but a single persons post should appear in the order created|Ex: Changing Password|
 
-   
+   There are still different kinds of Consistencies which is not discussed
