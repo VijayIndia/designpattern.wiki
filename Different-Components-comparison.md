@@ -1,7 +1,46 @@
-Scalability
+**Scalability:**<br>
 
 |Horizontal Scaling|Vertical Scaling|
 |------------------|----------------|
 |Adding more machines|Increasing the capacity of a particular machine|
 |Its easy to add| Limited by the capacity of a single server and also involves downtime during replacement|
 |Ex: Cassandra and MongoDB|Ex: Mysql DB|
+
+**Load Balancing:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)Its used inorder to evenly distribute traffic across cluster to improve responsiveness and availability of application<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)It performs Health Check and redirects traffic<br>
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Applications:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)Between User and Webserver<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)Between Webserver and Application<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)Between Application and DB<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Algorithms used:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)Round Robin Method<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)Weighted Round Robin Method<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)Least Response time Method<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)Least Bandwidth Method<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Problem:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inorder to avoid MainLoadBalancer getting failed , we use SecondaryLoadBalancer to support it and incase if it fails it will take over<br> 
+
+
+**Caching:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Its present in request layer and it can write to Memory(faster) or to disk(Faster than Writing to DB)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Modes of Writing to Cache:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Write-through Cache:** Write in cache first and write in DB second and respond to the request. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; **Write-around cache:** Write in DB first and if read is required then write in Cache. but first read will always be a cache-miss and it will always be slow<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Write-back cache:** Write in cache and respond to the request and occasionally write in DB.<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Algorithms used for Invalidating Cache:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)FIFO cache<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)LIFO cache<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)Least Recently Used Cache<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv)Least Frequently Used cache<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Problems with Caching:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cache miss if Load balancer forwards to a different node, to overcome it we are using global cache and distributed cache.<br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ex: CDN for storing static content data<br>
