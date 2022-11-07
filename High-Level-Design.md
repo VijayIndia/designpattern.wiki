@@ -9,7 +9,7 @@
 **Availability:**<br>
 |Scalability|Reliability|Availability|Robustness|Performance|Extensibility|Resiliency|
 |-----------|-----------|------------|----------|-----------|-------------|----------|
-|Load Balancer<br>Caches<br>Firewalls<br>CDN(Content Distribution/Delivery Network)<br>|Handle Faults<br>Failures<br> Ex: Amazon items added in shopping cart shouldn't fail even because of hardware or software failures||Ability to maintain operation during crisis|||Ability to return back to normal operation after disruption|
+|Load Balancer<br>Caches<br>Firewalls<br>CDN(Content Distribution/Delivery Network)<br>|Handle Faults<br>Failures<br> Ex: Amazon items added in shopping cart shouldn't fail even because of hardware or software failures||Ability to maintain operation during crisis|i)Response time(Latency)<br>ii)Bandwidth :number of items delivered in a given time unit||Ability to return back to normal operation after disruption|
 
 
 **System Design Interview Tips:**<br>
