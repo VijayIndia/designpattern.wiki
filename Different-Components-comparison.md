@@ -69,3 +69,8 @@
 **Proxy:**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Forward Proxy:**<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)It acts as a middle men between client and server to get resources, filtering request, log, transform requests, encrypt, compress and so.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)It combines multiple same data request into 1 access request and sends to server which is called as **Collapsed forwarding**.<br> 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Reverse Proxy:** <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It hides the information of Server to the client. It also performs the operations such as load balancing, resources, filtering request and so on.<br>
+
+**Redundancy:**<br>
+Having duplicate copies for safer side<br>
+**Replicas**:<br>
+Storing those redundant copies is called Replica<br>
