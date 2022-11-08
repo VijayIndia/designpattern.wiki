@@ -93,3 +93,41 @@ iv)Graph Database - Ex: Neo4j <br>
 |----|----|
 |ACID compliance properties needs to be maintained|It can easily be scaled up|
 |If business is growing rapidly and data is structured |Schema of NoSql can be updated dynamically without downtime| 
+
+**Checksum:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CheckSum - To maintain Data Integrity we use Checkum <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)During Storage , We calculate & store Checksum along with data <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)During client retrieval, we retrieve the checksum and calculation of retrieved data ,if it doesn't match then we ignore this and we fetch from other replicas<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)Ex: Checksum calculations are MD5,SHA-1,SHA-256,SHA-512<br>
+
+<br>**Quorum:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Minimum no of servers on which a distributed operation needs to be performed<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**(N/2+1)** is the minimum number of nodes (i.e more than half of the nodes)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**R+W>N** is a very good quorum level as in a total of 3 nodes, 2 write nodes and 2 read nodes are present then 2+2>3 which is good level<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For N=3,W=3,R=1 - Durable but if a server is down or so then all writes will fail (Slow Write, Fast Read)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For N=3,W=1,R=3 - This is not durable as data might be inconsistent(Fast write, Slow Read)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The best formula is **1<R<W<N** because reads should be faster than writes as reads are more frequent than writes<br>
+**Leader and Follower:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quorum has a disadvantage of low availability as half of the number of instances should be up and running. So there is this option Leader<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leader will be a single point of contact to replicate the data to Followers<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Followers will perform the write which is dictated by Leader<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If Leader fails, then a new Leader will be replaced<br> 
+**Consistent Hashing:**<br>
+i)Its used inorder to allocate Data replication & Data Partitioning efficiently<br>
+ii)It helps to avoid remapping the keys when a server is added/removed<br>
+iii)It stores data in the form of ring. Each node in the ring is assigned a range of data.<br> 
+![ConsistentHashing](https://user-images.githubusercontent.com/15185122/200581610-72cfc657-a013-4687-be05-f4d8aab35058.png)
+Start of the range is called **Token**<br>
+Range Start:Token<br>
+Range End:NextTokenValue-1<br>
+Example:<br>
+![Hash](https://user-images.githubusercontent.com/15185122/200583826-342017c3-f05a-4a42-a4d7-99bdd3d3c535.png)<br>
+So because of this,only when a new node is added , only the nearby ranges gets affected and they share their data<br>
+When a node is deleted, then the nearby node should take care of all the traffic<br>
+Problem with this approach is uneven load is maintained in some nodes<br> 
+![Vnodes](https://user-images.githubusercontent.com/15185122/200586201-367b89ed-9b91-49f9-9ca1-c1ed40f3bbf8.png)<br>
+It first copies to first node and then replicates data in the clockwise to the replica<br>
+**Advantages:**<br>
+i)Its easy to rebalance when a server is added or removed, vnodes are reassigned<br>
+ii)Its heterogenous where 1 server can have more load and other can have less load<br>
+iii)Vnodes are smaller ranges,so we can minimize the hotspots staying in 1 server<br>
