@@ -51,12 +51,21 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3)Directory based partitioning - Mapping between Tuple key and DB Server(Partitions).Advantage is loosely coupled<br>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Different kinds of Partitioning:**<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1)Round Robin Partitioning<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2)Key-Value based partitioning<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3)List Partitioning<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4)Composite Partitioning<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1)Round Robin Partitioning - Uniform Distribution<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2)Key-Value based partitioning - Hashing based distribution but problem when a  Server is added/deleted<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3)List Partitioning - Each partition is assigned list of values<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4)Composite Partitioning -Combo of List & Hash Partitioning<br>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Problems on Data Partitioning:**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1)Joins and DeNormalization - Partitioned tables will be present in different DB servers, so joining tables is inefficient ,so it should be denormalized <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2)Referential Integrity - Foreign Key support is not provided , it should be taken care by application <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3)Rebalancing - As load might not be uniform , we might need to create more DB partitions or rebalance partitions to allocate equal load<br>
+
+**Indexing:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)Indexing is used only for searching purpose,so Only searchable columns needs to be indexed.if Number of Writes is more compared to Read operation then indexing is not required as every write operation is slowed.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)It can be applied in scenario where data needs to be searched in a large dataset.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)Disadvantages of Indexing: Whenever a write is performed to an table which contains indexed columns, Index needs to be updated as well, which will decrease the performance of the application.<br> 
+
+**Proxy:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Forward Proxy:**<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)It acts as a middle men between client and server to get resources, filtering request, log, transform requests, encrypt, compress and so.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)It combines multiple same data request into 1 access request and sends to server which is called as **Collapsed forwarding**.<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Reverse Proxy:** <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It hides the information of Server to the client. It also performs the operations such as load balancing, resources, filtering request and so on.<br>
