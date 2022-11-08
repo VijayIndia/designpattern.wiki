@@ -44,3 +44,14 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cache miss if Load balancer forwards to a different node, to overcome it we are using global cache and distributed cache.<br>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ex: CDN for storing static content data<br>
+
+Partitioning:<br>
+1)Horizontal Partitioning(Data Sharding) - Row wise we store in different tables Ex: Based on Zipcode Data is stored in different table <br> 
+2)Vertical Partitioning - Column wise we store in different tables Ex: Instagram - Accounts and images are are stored in different machines<br>
+3)Directory based partitioning - Mapping between Tuple key and DB Server(Partitions).Advantage is loosely coupled<br>
+
+**Different kinds of Partitioning:**<br>
+1)Round Robin Partitioning<br>
+2)Key-Value based partitioning<br>
+3)List Partitioning<br>
+4)Composite Partitioning<br>
