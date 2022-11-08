@@ -78,4 +78,18 @@
 i)Key-Value Stores - Ex: Redis<br>
 ii)Document databases - Ex: CouchDB<br>
 iii)Wide-Column databases - Ex: Cassandra<br>
-iv)Graph Database - Ex: <br> 
+iv)Graph Database - Ex: Neo4j <br> 
+
+**Differences between Sql Vs Nosql database:**<br>
+|Sql|NoSql|
+|---|-----|
+|All columns specified in schema should be updated|Not mandatory to update all the fields|
+|Sql is the query language|Unstructured query language(Unql) is the query language
+|Vertical Scaling|Horizontal Scaling|
+|Follows ACID properties|Sacrifice ACID properties|
+
+**Advantages of Sql Vs NoSql Databases:**<br>
+|Sql|NoSql|
+|----|----|
+|ACID compliance properties needs to be maintained|It can easily be scaled up|
+|If business is growing rapidly and data is structured |Schema of NoSql can be updated dynamically without downtime| 
