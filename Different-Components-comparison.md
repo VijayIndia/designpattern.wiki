@@ -71,6 +71,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**Reverse Proxy:** <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It hides the information of Server to the client. It also performs the operations such as load balancing, resources, filtering request and so on.<br>
 
 **Redundancy:**<br>
-Having duplicate copies for safer side<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Having duplicate copies for safer side<br>
 **Replicas**:<br>
-Storing those redundant copies is called Replica<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Storing those redundant copies is called Replica<br>
+**Different Types of NoSql databases:**<br>
+i)Key-Value Stores - Ex: Redis<br>
+ii)Document databases - Ex: CouchDB<br>
+iii)Wide-Column databases - Ex: Cassandra<br>
+iv)Graph Database - Ex: <br> 
